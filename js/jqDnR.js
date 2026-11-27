@@ -75,7 +75,7 @@ i=function(e,h,k,aR){
 			if($("input.hasDatepicker",E[0])[0]) {
 			try {$("input.hasDatepicker",E[0]).datepicker('hide');}catch (dpe){}
 			}
-			$(document).mousemove($.jqDnR.drag).mouseup($.jqDnR.stop);
+			$(document).on("mousemove", $.jqDnR.drag).on("mouseup", $.jqDnR.stop);
 			return false;
 		});
 	});

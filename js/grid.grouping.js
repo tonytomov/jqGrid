@@ -663,7 +663,7 @@ $.jgrid.extend({
 			
 			if( $focusElem ) {
 				try {
-					$($focusElem).focus();
+					$($focusElem).trigger("focus");
 				} catch(fe) {}
 			}
 			if(frozen) {
@@ -866,7 +866,7 @@ $.jgrid.extend({
 			});
 			if( $focusElem ) {
 				try {
-					$($focusElem).focus();
+					$($focusElem).trigger("focus");
 				} catch(fe) {}
 			}
 			var testws = $("tr.jqg-second-row-header th").eq( 0 );

@@ -205,7 +205,7 @@ $.extend($.jgrid,{
 				$.each(grid[0].rows, function(i, srow){
 					if( $(srow).hasClass('ui-sg-expanded') ) {
 						// reopen the subgrid
-						$(grid[0].rows[i-1]).find('td.sgexpanded').click().click();
+						$(grid[0].rows[i-1]).find('td.sgexpanded').trigger("click").trigger("click");
 					}
 				});
 			}

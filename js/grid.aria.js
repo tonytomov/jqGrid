@@ -156,8 +156,8 @@ $.jgrid.extend({
 					if($t.rows[$t.p.iRow]) {
 					$($t.rows[$t.p.iRow].cells[$t.p.iCol])
 						.attr('tabindex', 0)
-						.focus( function() { $(this).addClass(highlight);})
-						.blur( function () { $(this).removeClass(highlight);});
+						.on("focus", function() { $(this).addClass(highlight);})
+						.on("blur", function () { $(this).removeClass(highlight);});
 					}
 				}
 			});
@@ -278,8 +278,8 @@ $.jgrid.extend({
 				$t.p.iRow = row[0].rowIndex;
 				$(el).attr("tabindex", 0)
 					.addClass(highlight)
-					.focus()
-					.blur(function(){$(this).removeClass(highlight);});
+					.trigger("focus")
+					.on("blur", function(){$(this).removeClass(highlight);});
 			});
 			$t.p.ariaBody = true;
 		});
@@ -405,8 +405,8 @@ $.jgrid.extend({
 					if($t.rows[$t.p.iRow]) {
 					$($t.rows[$t.p.iRow].cells[$t.p.iCol])
 						.attr('tabindex', 0)
-						.focus( function() { $(this).addClass(highlight);})
-						.blur( function () { $(this).removeClass(highlight);});
+						.on("focus", function() { $(this).addClass(highlight);})
+						.on("blur", function () { $(this).removeClass(highlight);});
 					}
 				}
 			});
@@ -596,8 +596,8 @@ $.jgrid.extend({
 				$t.p.iRow = row[0].rowIndex;
 				$(el).attr("tabindex", 0)
 					.addClass(highlight)
-					.focus()
-					.blur(function(){$(this).removeClass(highlight);});
+					.trigger("focus")
+					.on("blur", function(){$(this).removeClass(highlight);});
 			}).on('jqGridDblClickRow.ariaGridDblClick', function(el1,id, iRow, iCol, e){
 				$($t).jqGrid('editCell', iRow, iCol, true, e, false);
 				$t.p.F2key = true;
@@ -636,14 +636,14 @@ $.jgrid.extend({
 				if( fe ) {
 					$(fe).attr('tabindex', 0)
 					.addClass(highlight)
-					.focus()
-					.blur( function () { $(this).removeClass(highlight); });
+					.trigger("focus")
+					.on("blur", function () { $(this).removeClass(highlight); });
 				}  else {
 					$($t.rows[focusRow].cells[focusCol])
 						.attr('tabindex', 0)
 						.addClass(highlight)
-						.focus()
-						.blur(function () { $(this).removeClass(highlight); });
+						.trigger("focus")
+						.on("blur", function () { $(this).removeClass(highlight); });
 			}
 			$t.p.iRow = focusRow;
 			$t.p.iCol = focusCol;
@@ -704,7 +704,7 @@ $.jgrid.extend({
 								}
 							}
 							if(currindex >= 0) {
-								$($t.grid.headers[currindex].el).focus();
+								$($t.grid.headers[currindex].el).trigger("focus");
 								$($t.grid.headers[$t.p.selHeadInd].el).attr("tabindex", "-1");
 								$t.p.selHeadInd = currindex;
 								e.preventDefault();
@@ -721,7 +721,7 @@ $.jgrid.extend({
 								}
 							}
 							if( currindex < len) {
-								$($t.grid.headers[currindex].el).focus();
+								$($t.grid.headers[currindex].el).trigger("focus");
 								$($t.grid.headers[$t.p.selHeadInd].el).attr("tabindex", "-1");
 								$t.p.selHeadInd = currindex;
 								e.preventDefault();
@@ -736,9 +736,9 @@ $.jgrid.extend({
 						return;
 				}
 			});
-			$('tr.ui-jqgrid-labels>th:not(:hidden)', htable).attr("tabindex", -1).focus(function(){
+			$('tr.ui-jqgrid-labels>th:not(:hidden)', htable).attr("tabindex", -1).on("focus", function(){
 				$(this).addClass(highlight).attr("tabindex", "0");
-			}).blur(function(){
+			}).on("blur", function(){
 				$(this).removeClass(highlight);
 			});
 			$t.p.selHeadInd = $.jgrid.getFirstVisibleCol( $t );
@@ -753,7 +753,7 @@ $.jgrid.extend({
 			}
 			if(index >= 0 && index < $t.p.colModel.length) {
 				$($t.grid.headers[$t.p.selHeadInd].el).attr("tabindex", "-1");
-				$($t.grid.headers[index].el).focus();
+				$($t.grid.headers[index].el).trigger("focus");
 				$t.p.selHeadInd = index;
 			}
 		});
@@ -774,9 +774,9 @@ $.jgrid.extend({
 				cels = $(".ui-pg-button",$t.p.pager),
 				len = cels.length;
 
-			cels.attr("tabindex","-1").focus(function(){
+			cels.attr("tabindex","-1").on("focus", function(){
 				$(this).addClass(highlight);
-			}).blur(function(){
+			}).on("blur", function(){
 				$(this).removeClass(highlight);
 			});
 
@@ -802,7 +802,7 @@ $.jgrid.extend({
 							}
 							if(indexa >= 0) {
 								$(cels[$t.p.navIndex]).attr("tabindex","-1");
-								$(cels[indexa]).attr("tabindex","0").focus();
+								$(cels[indexa]).attr("tabindex","0").trigger("focus");
 								$t.p.navIndex = indexa;
 							}
 
@@ -820,7 +820,7 @@ $.jgrid.extend({
 							}
 							if( indexa < len) {
 								$(cels[$t.p.navIndex]).attr("tabindex","-1");
-								$(cels[indexa]).attr("tabindex","0").focus();
+								$(cels[indexa]).attr("tabindex","0").trigger("focus");
 								$t.p.navIndex = indexa;
 							}
 							e.preventDefault();
@@ -848,7 +848,7 @@ $.jgrid.extend({
 			}
 			if(index >= 0 && index < len) {
 				$(cels[$t.p.navIndex]).attr("tabindex","-1");
-				$(cels[index]).attr("tabindex","0").focus();
+				$(cels[index]).attr("tabindex","0").trigger("focus");
 				$t.p.navIndex = index;
 			}
 		});
