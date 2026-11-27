@@ -64,7 +64,7 @@ $.jgrid.extend({
 				// save the cell
 				$($t).jqGrid("saveCell",$t.p.savedRow[0].id,$t.p.savedRow[0].ic);
 			} else {
-				window.setTimeout(function () { $("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").focus();},1);
+				window.setTimeout(function () { $("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").trigger("focus");},1);
 			}
 			cm = $t.p.colModel[iCol];
 			nm = cm.name;
@@ -117,7 +117,7 @@ $.jgrid.extend({
 
 				cc.html("").append(elc).attr("tabindex","0");
 				$.jgrid.bindEv.call($t, elc, opt);
-				window.setTimeout(function () { $(elc).focus();},1);
+				window.setTimeout(function () { $(elc).trigger("focus");},1);
 				$("input, select, textarea",cc).on("keydown",function(e) {
 					var key = e.key;
 					if (e.keyCode === 27) {
@@ -400,7 +400,7 @@ $.jgrid.extend({
 														left:p.left ,
 														onClose : function() {
 															if(!$t.p.restoreCellonFail) {
-																$("#"+iRow+"_"+nmjq, trow).focus();
+																$("#"+iRow+"_"+nmjq, trow).trigger("focus");
 															}
 														}
 													});
@@ -424,7 +424,7 @@ $.jgrid.extend({
 												left:p.left ,
 												onClose : function() {
 													if(!$t.p.restoreCellonFail) {
-														$("#"+iRow+"_"+nmjq, trow).focus();
+														$("#"+iRow+"_"+nmjq, trow).trigger("focus");
 													}
 												}
 											});
@@ -490,7 +490,7 @@ $.jgrid.extend({
 										left:p.left ,
 										onClose : function() {
 											if(!$t.p.restoreCellonFail) {
-												$("#"+iRow+"_"+nmjq, trow).focus();
+												$("#"+iRow+"_"+nmjq, trow).trigger("focus");
 											}
 										}
 									});
@@ -508,7 +508,7 @@ $.jgrid.extend({
 				}
 			}
 			window.setTimeout(function () { 
-				$("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").focus();
+				$("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").trigger("focus");
 				if($t.p.ariaBody) {
 					$($t).jqGrid('focusBodyCell', $t.p.iRow, $t.p.iCol);
 				}
@@ -537,7 +537,7 @@ $.jgrid.extend({
 				$t.p.savedRow.splice(0,1);
 			}
 			window.setTimeout(function () { 
-				$("#"+$t.p.knv).attr("tabindex","-1").focus();
+				$("#"+$t.p.knv).attr("tabindex","-1").trigger("focus");
 				if($t.p.ariaBody) {
 					$($t).jqGrid('focusBodyCell', $t.p.iRow, $t.p.iCol);
 				}
@@ -653,8 +653,8 @@ $.jgrid.extend({
 
 			$(selection).insertBefore($t.grid.cDiv);
 			$("#"+$t.p.knv)
-			.focus()
-			.keydown(function (e){
+			.trigger("focus")
+			.on("keydown", function (e){
 				kdir = e.keyCode;
 				if($t.p.direction === "rtl") {
 					if(kdir===37) { kdir = 39;}

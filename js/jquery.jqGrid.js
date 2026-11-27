@@ -1,6 +1,6 @@
 /**
 *
-* @license Guriddo jqGrid JS - v5.9.0 - 2026-11-16
+* @license Guriddo jqGrid JS - v5.9.0 - 2026-11-27
 * Copyright(c) 2008, Tony Tomov, tony@trirand.com
 * 
 * License: http://guriddo.net/?page_id=103334
@@ -5317,20 +5317,20 @@ $.fn.jqGrid = function( pin ) {
 				return false;
 			});
 			if(ts.p.pgbuttons===true) {
-				$(".ui-pg-button","#"+pgcnt).hover(function(){
+				$(".ui-pg-button","#"+pgcnt).on("mouseenter", function(){
 					if($(this).hasClass(disabled)) {
 						this.style.cursor='default';
 					} else {
 						$(this).addClass(hover);
 						this.style.cursor='pointer';
 					}
-				},function() {
+				}).on("mouseleave", function() {
 					if(!$(this).hasClass(disabled)) {
 						$(this).removeClass(hover);
 						this.style.cursor= "default";
 					}
 				});
-				$("#first"+$.jgrid.jqID(tp)+", #prev"+$.jgrid.jqID(tp)+", #next"+$.jgrid.jqID(tp)+", #last"+$.jgrid.jqID(tp)).click( function() {
+				$("#first"+$.jgrid.jqID(tp)+", #prev"+$.jgrid.jqID(tp)+", #next"+$.jgrid.jqID(tp)+", #last"+$.jgrid.jqID(tp)).on("click", function() {
 					if ($(this).hasClass(disabled)) {
 						return false;
 					}
@@ -5798,9 +5798,9 @@ $.fn.jqGrid = function( pin ) {
 						$("#column_menu").remove();
 					}
 				}
-			}).hover(function(){
+			}).on("mouseenter", function(){
 				$(this).addClass(hover);
-			},function(){
+			}).on("mouseleave", function(){
 				$(this).removeClass(hover);
 			});
 		},
@@ -5917,9 +5917,9 @@ $.fn.jqGrid = function( pin ) {
 				$("#search_menu").css("left", -parseInt($("#column_menu").innerWidth(),10) +"px");
 			}
 
-			$("#bs_reset, #bs_search", "#search_menu", "#bs_close").hover(function(){
+			$("#bs_reset, #bs_search", "#search_menu", "#bs_close").on("mouseenter", function(){
 				$(this).addClass(hover);
-			},function(){
+			}).on("mouseleave", function(){
 				$(this).removeClass(hover);
 			});
 
@@ -6074,9 +6074,9 @@ $.fn.jqGrid = function( pin ) {
 						}
 					}
 				}
-			}).hover(function(){
+			}).on("mouseenter", function(){
 				$(this).addClass(hover);
-			},function(){
+			}).on("mouseleave", function(){
 				$(this).removeClass(hover);
 			});
 		},
@@ -6180,8 +6180,7 @@ $.fn.jqGrid = function( pin ) {
 				var wcm = $("#column_menu").width() + 26;
 				$("#column_menu").css("left", (left- wcm)+'px');
 			}
-			$("#column_menu > li > a").hover(
-				function(){
+			$("#column_menu > li > a").on("mouseenter", function(){
 					$("#col_menu").remove();
 					$("#search_menu").remove();
 					var left1, top1;
@@ -6201,9 +6200,7 @@ $.fn.jqGrid = function( pin ) {
 						buildSubmenuItems(top1, left1, $(this).parent(), $(this).attr("id"), cname);
 					}
 					$(this).addClass(hover);
-				},
-				function(){ $(this).removeClass(hover); }
-			).click(function(){
+				}).on("mouseleave", function(){ $(this).removeClass(hover); }).on("click", function(){
 				var v = $(this).attr("data-value"),
 				sobj = ts.grid.headers[index].el;
 				if(v === 'sortasc' || v === 'sortdesc') {
@@ -6433,10 +6430,7 @@ $.fn.jqGrid = function( pin ) {
 		imgs = null;
 		tmpcm = null;
 		$(this).append(thead);
-		$("thead tr",this).first().find("th").hover(
-			function(){ $(this).addClass(hover);},
-			function(){	$(this).removeClass(hover);}
-		);
+		$("thead tr",this).first().find("th").on("mouseenter", function(){ $(this).addClass(hover);}).on("mouseleave", function(){	$(this).removeClass(hover);});
 		if(this.p.multiselect) {
 			var emp=[], chk;
 			$('#cb_'+$.jgrid.jqID(ts.p.id),this).on('click',function(){
@@ -6495,7 +6489,7 @@ $.fn.jqGrid = function( pin ) {
 		$(eg).css("width",grid.width+"px").append("<div class='ui-jqgrid-resize-mark' id='rs_m"+ts.p.id+"'>&#160;</div>");
 		if(ts.p.scrollPopUp) {
 			$(eg).append("<div "+ getstyle(stylemodule, 'scrollBox', false, 'loading ui-scroll-popup')+" id='scroll_g"+ts.p.id+"'></div>")
-			.mouseout(function(){
+			.on("mouseout", function(){
 				$("#scroll_g"+p.id).hide();
 			});
 		}
@@ -6583,7 +6577,7 @@ $.fn.jqGrid = function( pin ) {
 			if(ts.p.headerrow) {
 				trhead += "<td role='gridcell' "+formatCol(j,0,'', null, '', false)+">&#160;</td>";
 			}
-		}).mousedown(function(e) {
+		}).on("mousedown", function(e) {
 			if ($(e.target).closest("th>span.ui-jqgrid-resize").length !== 1) { return; }
 			var ci = getColumnHeaderIndex(this), cmax;
 			e.preventDefault();
@@ -6613,7 +6607,7 @@ $.fn.jqGrid = function( pin ) {
 				grid.dragStart(ci, e, getOffset(ci));
 			}
 			return false;
-		}).click(function(e) {
+		}).on("click", function(e) {
 			if (ts.p.disableClick) {
 				ts.p.disableClick = false;
 				return false;
@@ -6954,9 +6948,7 @@ $.fn.jqGrid = function( pin ) {
 		var icoo =  iconbase + " " + getstyle(stylemodule,'icon_caption_open', true),
 		icoc =  iconbase + " " + getstyle(stylemodule,'icon_caption_close', true);
 		grid.cDiv = document.createElement("div");
-		var arf = ts.p.hidegrid===true ? $("<a role='link' class='ui-jqgrid-titlebar-close HeaderButton "+cornerall+"' title='"+($.jgrid.getRegional(ts, "defaults.showhide", ts.p.showhide) || "")+"'" + " />").hover(
-			function(){ arf.addClass(hover);},
-			function() {arf.removeClass(hover);})
+		var arf = ts.p.hidegrid===true ? $("<a role='link' class='ui-jqgrid-titlebar-close HeaderButton "+cornerall+"' title='"+($.jgrid.getRegional(ts, "defaults.showhide", ts.p.showhide) || "")+"'" + " />").on("mouseenter", function(){ arf.addClass(hover);}).on("mouseleave", function() {arf.removeClass(hover);})
 		.append("<span class='ui-jqgrid-headlink " + icoo +"'></span>").css((dir==="rtl"?"left":"right"),"0px") : "";
 		$(grid.cDiv).append(arf).append("<span class='ui-jqgrid-title'>"+ts.p.caption+"</span>")
 		.addClass("ui-jqgrid-titlebar ui-jqgrid-caption"+(dir==="rtl" ? "-rtl" :"" )+" "+getstyle(stylemodule,'gridtitleBox',true));
@@ -6966,9 +6958,7 @@ $.fn.jqGrid = function( pin ) {
 			var arf1 = '<ul id="'+ts.p.id+'_menubar" class="ui-search-menu modal-content column-menu ui-menu jqgrid-caption-menu ' + colmenustyle.menu_widget+'" role="menubar" tabindex="0"></ul>';
 			$("#gbox_"+ts.p.id).append(arf1);
 			$(grid.cDiv).append("<a role='link' class='ui-jqgrid-menubar menubar-"+(dir==="rtl" ? "rtl" :"ltr" )+"' style=''><span class='colmenuspan "+iconbase+' '+colmenustyle.icon_toolbar_menu+"'></span></a>");
-			$(".ui-jqgrid-menubar",grid.cDiv).hover(
-					function(){ $(this).addClass(hover);},
-					function() {$(this).removeClass(hover);
+			$(".ui-jqgrid-menubar",grid.cDiv).on("mouseenter", function(){ $(this).addClass(hover);}).on("mouseleave", function() {$(this).removeClass(hover);
 			}).on('click',function(e) {
 				var pos = $(e.target).position();
 				$("#"+ts.p.id+"_menubar").show();
@@ -7027,7 +7017,7 @@ $.fn.jqGrid = function( pin ) {
 		if(ts.p.caption) {
 			var tdt = ts.p.datatype;
 			if(ts.p.hidegrid===true) {
-				$(".ui-jqgrid-titlebar-close",grid.cDiv).click( function(e){
+				$(".ui-jqgrid-titlebar-close",grid.cDiv).on("click", function(e){
 					var onHdCl = $.jgrid.isFunction(ts.p.onHeaderClick),
 					elems = ".ui-jqgrid-bdiv, .ui-jqgrid-hdiv, .ui-jqgrid-toppager, .ui-jqgrid-pager, .ui-jqgrid-sdiv, .ui-jqgrid-hrdiv",
 					counter, self = this;
@@ -7079,7 +7069,7 @@ $.fn.jqGrid = function( pin ) {
 			$(grid.hDiv).after(grid.bDiv);
 		}
 		$(grid.hDiv)
-		.mousemove(function (e) {
+		.on("mousemove", function (e) {
 			if(grid.resizing){grid.dragMove(e);return false;}
 		});
 		$(".ui-jqgrid-labels",grid.hDiv).on("selectstart", function () { return false; });
@@ -9232,7 +9222,7 @@ $.jgrid.extend({
 				}
 			}).on('click', function(e) {
 				if( !$(e.target).is("input, textarea, select") ) {
-					$(e.target,$t.rows).closest("tr.jqgrow").focus();
+					$(e.target,$t.rows).closest("tr.jqgrow").trigger("focus");
 				}
 			});
 		});
@@ -9704,13 +9694,10 @@ $.jgrid.extend({
 						return false;
 					}
 				});
-				$(this).hover(
-					function(e){
+				$(this).on("mouseenter", function(e){
 						$(this).addClass(styles.hover);
 						e.stopPropagation();
-					},
-					function(e){ $(this).removeClass(styles.hover);}
-				);
+					}).on("mouseleave", function(e){ $(this).removeClass(styles.hover);});
 			});
 		});
 	},
@@ -9854,7 +9841,7 @@ $.jgrid.extend({
 				// save the cell
 				$($t).jqGrid("saveCell",$t.p.savedRow[0].id,$t.p.savedRow[0].ic);
 			} else {
-				window.setTimeout(function () { $("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").focus();},1);
+				window.setTimeout(function () { $("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").trigger("focus");},1);
 			}
 			cm = $t.p.colModel[iCol];
 			nm = cm.name;
@@ -9907,7 +9894,7 @@ $.jgrid.extend({
 
 				cc.html("").append(elc).attr("tabindex","0");
 				$.jgrid.bindEv.call($t, elc, opt);
-				window.setTimeout(function () { $(elc).focus();},1);
+				window.setTimeout(function () { $(elc).trigger("focus");},1);
 				$("input, select, textarea",cc).on("keydown",function(e) {
 					var key = e.key;
 					if (e.keyCode === 27) {
@@ -10190,7 +10177,7 @@ $.jgrid.extend({
 														left:p.left ,
 														onClose : function() {
 															if(!$t.p.restoreCellonFail) {
-																$("#"+iRow+"_"+nmjq, trow).focus();
+																$("#"+iRow+"_"+nmjq, trow).trigger("focus");
 															}
 														}
 													});
@@ -10214,7 +10201,7 @@ $.jgrid.extend({
 												left:p.left ,
 												onClose : function() {
 													if(!$t.p.restoreCellonFail) {
-														$("#"+iRow+"_"+nmjq, trow).focus();
+														$("#"+iRow+"_"+nmjq, trow).trigger("focus");
 													}
 												}
 											});
@@ -10280,7 +10267,7 @@ $.jgrid.extend({
 										left:p.left ,
 										onClose : function() {
 											if(!$t.p.restoreCellonFail) {
-												$("#"+iRow+"_"+nmjq, trow).focus();
+												$("#"+iRow+"_"+nmjq, trow).trigger("focus");
 											}
 										}
 									});
@@ -10298,7 +10285,7 @@ $.jgrid.extend({
 				}
 			}
 			window.setTimeout(function () { 
-				$("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").focus();
+				$("#"+$.jgrid.jqID($t.p.knv)).attr("tabindex","-1").trigger("focus");
 				if($t.p.ariaBody) {
 					$($t).jqGrid('focusBodyCell', $t.p.iRow, $t.p.iCol);
 				}
@@ -10327,7 +10314,7 @@ $.jgrid.extend({
 				$t.p.savedRow.splice(0,1);
 			}
 			window.setTimeout(function () { 
-				$("#"+$t.p.knv).attr("tabindex","-1").focus();
+				$("#"+$t.p.knv).attr("tabindex","-1").trigger("focus");
 				if($t.p.ariaBody) {
 					$($t).jqGrid('focusBodyCell', $t.p.iRow, $t.p.iCol);
 				}
@@ -10443,8 +10430,8 @@ $.jgrid.extend({
 
 			$(selection).insertBefore($t.grid.cDiv);
 			$("#"+$t.p.knv)
-			.focus()
-			.keydown(function (e){
+			.trigger("focus")
+			.on("keydown", function (e){
 				kdir = e.keyCode;
 				if($t.p.direction === "rtl") {
 					if(kdir===37) { kdir = 39;}
@@ -10599,8 +10586,7 @@ $.extend($.jgrid,{
 		mh.id = aIDs.modalhead;
 		$(mh).append("<span class='ui-jqdialog-title "+classes.title+"'>"+p.caption+"</span>");
 		var ahr= $("<a class='ui-jqdialog-titlebar-close "+common.cornerall+"' aria-label='Close' role='button'></a>")
-		.hover(function(){ahr.addClass(common.hover);},
-			function(){ahr.removeClass(common.hover);})
+		.on("mouseenter", function(){ahr.addClass(common.hover);}).on("mouseleave", function(){ahr.removeClass(common.hover);})
 		.append("<span class='" + common.icon_base+" " + classes.icon_close + "'></span>");
 		$(mh).append(ahr);
 		if(rtlsup) {
@@ -10644,7 +10630,7 @@ $.extend($.jgrid,{
 			coord.left = p.left+"px";
 			coord.top = p.top+"px";
 		}
-		$("a.ui-jqdialog-titlebar-close",mh).click(function(){
+		$("a.ui-jqdialog-titlebar-close",mh).on("click", function(){
 			var oncm = $("#"+$.jgrid.jqID(aIDs.themodal)).data("onClose") || p.onClose;
 			var gboxclose = $("#"+$.jgrid.jqID(aIDs.themodal)).data("gbox") || p.gbox;
 			self.hideModal("#"+$.jgrid.jqID(aIDs.themodal),{gb:gboxclose,jqm:p.jqModal,onClose:oncm, removemodal: p.removemodal || false, formprop : !p.recreateForm || false, form: p.form || ''});
@@ -10691,7 +10677,7 @@ $.extend($.jgrid,{
 			}
 		}
 		if(p.closeOnEscape === true){
-			$(mw).keydown( function( e ) {
+			$(mw).on("keydown", function( e ) {
 				if( e.which === 27 ) {
 					var cone = $("#"+$.jgrid.jqID(aIDs.themodal)).data("onClose") || p.onClose;
 					self.hideModal("#"+$.jgrid.jqID(aIDs.themodal),{gb:p.gbox,jqm:p.jqModal,onClose: cone, removemodal: p.removemodal || false, formprop : !p.recreateForm || false, form: p.form || ''});
@@ -10878,10 +10864,7 @@ $.extend($.jgrid,{
 				$(".ui-jqdialog-titlebar-close", "#info_head").trigger('click');
 			}, mopt.autoCloseTime)
 		}
-		$(".fm-button","#info_dialog").hover(
-			function(){$(this).addClass(common.hover);},
-			function(){$(this).removeClass(common.hover);}
-		);
+		$(".fm-button","#info_dialog").on("mouseenter", function(){$(this).addClass(common.hover);}).on("mouseleave", function(){$(this).removeClass(common.hover);});
 		if($.jgrid.isFunction(mopt.beforeOpen) ) { mopt.beforeOpen(); }
 		if(mopt.type && mopt.type !== "default") {
 			$("#info_dialog").addClass("jqgrid-toast-"+mopt.type)
@@ -10900,7 +10883,7 @@ $.extend($.jgrid,{
 			//easing: mopt.easing || "swing"
 		});
 		if($.jgrid.isFunction(mopt.afterOpen) ) { mopt.afterOpen(); }
-		try{ $("#info_dialog").focus();} catch (m){}
+		try{ $("#info_dialog").trigger("focus");} catch (m){}
 	},
 	toast : function( o ) {
 		var opt  = {
@@ -12719,10 +12702,7 @@ $.jgrid.extend({
 				str += "</ul>";
 				$('body').append(str);
 				$("#sopt_menu").addClass("ui-menu " + classes.menu_widget);
-				$("#sopt_menu > li > a").hover(
-					function(){ $(this).addClass(common.hover); },
-					function(){ $(this).removeClass(common.hover); }
-				).click(function() {
+				$("#sopt_menu > li > a").on("mouseenter", function(){ $(this).addClass(common.hover); }).on("mouseleave", function(){ $(this).removeClass(common.hover); }).on("click", function() {
 					var v = $(this).attr("value"),
 					oper = $(this).attr("oper");
 					$($t).triggerHandler("jqGridToolbarSelectOper", [v, oper, elem]);
@@ -12910,7 +12890,7 @@ $.jgrid.extend({
 			});
 			$("table thead",$t.grid.hDiv).append(tr);
 			if(p.searchOperators) {
-				$(".soptclass",tr).click(function(e){
+				$(".soptclass",tr).on("click", function(e){
 					var offset = $(this).offset(),
 					left = ( offset.left ),
 					top = ( offset.top);
@@ -12923,7 +12903,7 @@ $.jgrid.extend({
 					}
 				});
 			}
-			$(".clearsearchclass",tr).click(function() {
+			$(".clearsearchclass",tr).on("click", function() {
 				var ptr = $(this).parents("tr").first(),
 					colname = $("td.ui-search-oper", ptr).attr('columname'), 
 					coli=0,
@@ -12979,7 +12959,7 @@ $.jgrid.extend({
 					}
 				}
 			});
-			$(".clearsearchclass",tr).keydown(function(event) {
+			$(".clearsearchclass",tr).on("keydown", function(event) {
 				if (event.keyCode === 13) {
 					event.preventDefault();
 					$(".clearsearchclass", tr).trigger("click");
@@ -13360,18 +13340,18 @@ $.jgrid.extend({
 					$.jgrid.createModal(IDs ,fil,p,"#gview_"+$.jgrid.jqID($t.p.id),$("#gbox_"+$.jgrid.jqID($t.p.id))[0], null, { "font-size":fs});
 				}
 				if (p.searchOnEnter || p.closeOnEscape) {
-					$("#"+$.jgrid.jqID(IDs.themodal)).keydown(function (e) {
+					$("#"+$.jgrid.jqID(IDs.themodal)).on("keydown", function (e) {
 						var $target = $(e.target);
 						if (p.searchOnEnter && e.which === 13 && // 13 === $.ui.keyCode.ENTER
 								!$target.hasClass('add-group') && !$target.hasClass('add-rule') &&
 								!$target.hasClass('delete-group') && !$target.hasClass('delete-rule') &&
 								(!$target.hasClass("fm-button") || !$target.is("[id$=_query]"))) {
 							e.preventDefault();
-							$("#"+fid+"_search").click();
+							$("#"+fid+"_search").trigger("click");
 							return false;
 						}
 						if (p.closeOnEscape && e.which === 27) { // 27 === $.ui.keyCode.ESCAPE
-							$("#"+$.jgrid.jqID(IDs.modalhead)).find(".ui-jqdialog-titlebar-close").click();
+							$("#"+$.jgrid.jqID(IDs.modalhead)).find(".ui-jqdialog-titlebar-close").trigger("click");
 							return false;
 						}
 					});
@@ -13389,7 +13369,7 @@ $.jgrid.extend({
 				$("#"+fid+"_search").on('click', function(){
 					var sdata={}, filters;
 					fl = $("#"+fid);
-					fl.find(".input-elm:focus").change();
+					fl.find(".input-elm:focus").trigger("change");
 					if( ms && p.multipleSearch) {
 						$t.p._savedFilter = {};
 						filters = $.jgrid.filterRefactor({
@@ -13491,10 +13471,7 @@ $.jgrid.extend({
 					return false;
 				});
 				showFilter($("#"+fid));
-				$(".fm-button:not(."+common.disabled+")",fil).hover(
-					function(){$(this).addClass(common.hover);},
-					function(){$(this).removeClass(common.hover);}
-				);
+				$(".fm-button:not(."+common.disabled+")",fil).on("mouseenter", function(){$(this).addClass(common.hover);}).on("mouseleave", function(){$(this).removeClass(common.hover);});
 			}
 		});
 	},
@@ -14546,7 +14523,7 @@ $.jgrid.extend({
 			if(rp_ge[$t.p.id].bottominfo) {$(".binfo",frmgr).show();}
 
 			tms = null;bt=null;
-			$("#"+$.jgrid.jqID(IDs.themodal)).keydown( function( e ) {
+			$("#"+$.jgrid.jqID(IDs.themodal)).on("keydown", function( e ) {
 				var wkey = e.target;
 				if ($(frmgr).data("disabled")===true ) {return false;}//??
 				if(rp_ge[$t.p.id].savekey[0] === true && e.which === rp_ge[$t.p.id].savekey[1]) { // save
@@ -14575,7 +14552,7 @@ $.jgrid.extend({
 			if(p.checkOnUpdate) {
 				$("a.ui-jqdialog-titlebar-close span","#"+$.jgrid.jqID(IDs.themodal)).removeClass("jqmClose");
 				$("a.ui-jqdialog-titlebar-close","#"+$.jgrid.jqID(IDs.themodal)).off("click")
-				.click(function(){
+				.on("click", function(){
 					if(!checkUpdates()) {return false;}
 					$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:"#gbox_"+$.jgrid.jqID(gID),jqm:p.jqModal,onClose: rp_ge[$t.p.id].onClose, removemodal: rp_ge[$t.p.id].removemodal, formprop: !rp_ge[$t.p.id].recreateForm, form: rp_ge[$t.p.id].form});
 					return false;
@@ -14598,19 +14575,19 @@ $.jgrid.extend({
 				bC  ="<a id='cNew' class='fm-button "+commonstyle.button + "' style='z-index:1002;margin-left:5px;' role='button' tabindex='0' href='#'>"+p.bExit+"</a>";
 				var zI = p.zIndex  || 999;zI ++;
 				$("#"+IDs.themodal).append("<div class='"+ p.overlayClass+" jqgrid-overlay confirm' style='z-index:"+zI+";display:none;position:absolute;'>&#160;"+"</div><div class='confirm ui-jqconfirm "+commonstyle.content+"' style='z-index:"+(zI+1)+"'>"+p.saveData+"<br/><br/>"+bS+bN+bC+"</div>");
-				$("#sNew","#"+$.jgrid.jqID(IDs.themodal)).click(function(){
+				$("#sNew","#"+$.jgrid.jqID(IDs.themodal)).on("click", function(){
 					postIt();
 					$(frmgr).data("disabled",false);
 					$(".confirm","#"+$.jgrid.jqID(IDs.themodal)).hide();
 					return false;
 				});
-				$("#nNew","#"+$.jgrid.jqID(IDs.themodal)).click(function(){
+				$("#nNew","#"+$.jgrid.jqID(IDs.themodal)).on("click", function(){
 					$(".confirm","#"+$.jgrid.jqID(IDs.themodal)).hide();
 					$(frmgr).data("disabled",false);
 					setTimeout(function(){$(":input:visible",frmgr)[0].focus();},0);
 					return false;
 				});
-				$("#cNew","#"+$.jgrid.jqID(IDs.themodal)).click(function(){
+				$("#cNew","#"+$.jgrid.jqID(IDs.themodal)).on("click", function(){
 					$(".confirm","#"+$.jgrid.jqID(IDs.themodal)).hide();
 					$(frmgr).data("disabled",false);
 					$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:"#gbox_"+$.jgrid.jqID(gID),jqm:p.jqModal,onClose: rp_ge[$t.p.id].onClose, removemodal: rp_ge[$t.p.id].removemodal, formprop: !rp_ge[$t.p.id].recreateForm, form: rp_ge[$t.p.id].form});
@@ -14651,17 +14628,14 @@ $.jgrid.extend({
 				}
 			});
 			if(!closeovrl) {
-				$("." + $.jgrid.jqID(p.overlayClass)).click(function(){
+				$("." + $.jgrid.jqID(p.overlayClass)).on("click", function(){
 					if(!checkUpdates()) {return false;}
 					$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:"#gbox_"+$.jgrid.jqID(gID),jqm:p.jqModal, onClose: rp_ge[$t.p.id].onClose, removemodal: rp_ge[$t.p.id].removemodal, formprop: !rp_ge[$t.p.id].recreateForm, form: rp_ge[$t.p.id].form});
 					return false;
 				});
 			}
-			$(".fm-button","#"+$.jgrid.jqID(IDs.themodal)).hover(
-				function(){$(this).addClass( commonstyle.hover );},
-				function(){$(this).removeClass( commonstyle.hover );}
-			);
-			$("#sData", frmtb2).click(function(){
+			$(".fm-button","#"+$.jgrid.jqID(IDs.themodal)).on("mouseenter", function(){$(this).addClass( commonstyle.hover );}).on("mouseleave", function(){$(this).removeClass( commonstyle.hover );});
+			$("#sData", frmtb2).on("click", function(){
 				postdata = {};
 				$(".FormError",frmgr).hide();
 				// all depend on ret array
@@ -14684,7 +14658,7 @@ $.jgrid.extend({
 				}
 				return false;
 			});
-			$("#cData", frmtb2).click(function(){
+			$("#cData", frmtb2).on("click", function(){
 				if(!checkUpdates()) {return false;}
 				$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:"#gbox_"+$.jgrid.jqID(gID),jqm:p.jqModal,onClose: rp_ge[$t.p.id].onClose, removemodal: rp_ge[$t.p.id].removemodal, formprop: !rp_ge[$t.p.id].recreateForm, form: rp_ge[$t.p.id].form});
 				return false;
@@ -14701,7 +14675,7 @@ $.jgrid.extend({
 				}
 			});
 
-			$("#nData", frmtb2).click(function(){
+			$("#nData", frmtb2).on("click", function(){
 				if(!checkUpdates()) {return false;}
 				$(".FormError",frmgr).hide();
 				var npos = getCurrPos();
@@ -14727,7 +14701,7 @@ $.jgrid.extend({
 				}
 				return false;
 			});
-			$("#pData", frmtb2).click(function(){
+			$("#pData", frmtb2).on("click", function(){
 				if(!checkUpdates()) {return false;}
 				$(".FormError",frmgr).hide();
 				var ppos = getCurrPos();
@@ -14818,7 +14792,7 @@ $.jgrid.extend({
 			}
 			function focusaref(){ //Sfari 3 issues
 				if(rp_ge[$t.p.id].closeOnEscape===true || rp_ge[$t.p.id].navkeys[0]===true) {
-					setTimeout(function(){$(".ui-jqdialog-titlebar-close","#"+$.jgrid.jqID(IDs.modalhead)).attr("tabindex", "-1").focus();},0);
+					setTimeout(function(){$(".ui-jqdialog-titlebar-close","#"+$.jgrid.jqID(IDs.modalhead)).attr("tabindex", "-1").trigger("focus");},0);
 				}
 			}
 			function createData(rowid,obj,tb,maxcols){
@@ -15014,7 +14988,7 @@ $.jgrid.extend({
 			}
 			if(!p.viewPagerButtons) {$("#pData, #nData","#"+frmtb+"_2").hide();}
 			bt = null;
-			$("#"+IDs.themodal).keydown( function( e ) {
+			$("#"+IDs.themodal).on("keydown", function( e ) {
 				if(e.which === 27) {
 					if(rp_ge[$t.p.id].closeOnEscape) {$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:p.gbox,jqm:p.jqModal, onClose: p.onClose, removemodal: rp_ge[$t.p.id].removemodal, formprop: !rp_ge[$t.p.id].recreateForm, form: rp_ge[$t.p.id].form});}
 					return false;
@@ -15058,12 +15032,9 @@ $.jgrid.extend({
 					if(h.o) {h.o.remove();}
 				}
 			});
-			$(".fm-button:not(." + commonstyle.disabled + ")","#"+frmtb+"_2").hover(
-				function(){$(this).addClass( commonstyle.hover );},
-				function(){$(this).removeClass( commonstyle.hover );}
-			);
+			$(".fm-button:not(." + commonstyle.disabled + ")","#"+frmtb+"_2").on("mouseenter", function(){$(this).addClass( commonstyle.hover );}).on("mouseleave", function(){$(this).removeClass( commonstyle.hover );});
 			focusaref();
-			$("#cData", "#"+frmtb+"_2").click(function(){
+			$("#cData", "#"+frmtb+"_2").on("click", function(){
 				$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:"#gbox_"+$.jgrid.jqID(gID),jqm:p.jqModal, onClose: p.onClose, removemodal: rp_ge[$t.p.id].removemodal, formprop: !rp_ge[$t.p.id].recreateForm, form: rp_ge[$t.p.id].form});
 				return false;
 			});
@@ -15078,7 +15049,7 @@ $.jgrid.extend({
 				}
 			});
 
-			$("#nData", "#"+frmtb+"_2").click(function(){
+			$("#nData", "#"+frmtb+"_2").on("click", function(){
 				$("#FormError","#"+frmtb).hide();
 				var npos = getCurrPos();
 				npos[0] = parseInt(npos[0],10);
@@ -15100,7 +15071,7 @@ $.jgrid.extend({
 				//focusaref();
 				return false;
 			});
-			$("#pData", "#"+frmtb+"_2").click(function(){
+			$("#pData", "#"+frmtb+"_2").on("click", function(){
 				$("#FormError","#"+frmtb).hide();
 				var ppos = getCurrPos();
 				if(ppos[0] !== -1 && ppos[1][ppos[0]-1]) {
@@ -15230,10 +15201,7 @@ $.jgrid.extend({
 				p.gbox = "#gbox_"+$.jgrid.jqID(gID);
 				$.jgrid.createModal(IDs,tbl, rp_ge[$t.p.id] ,"#gview_"+$.jgrid.jqID($t.p.id),$("#gview_"+$.jgrid.jqID($t.p.id))[0], null, {"font-size": fs});
 
-				$(".fm-button","#"+dtbl+"_2").hover(
-					function(){$(this).addClass( commonstyle.hover );},
-					function(){$(this).removeClass( commonstyle.hover );}
-				);
+				$(".fm-button","#"+dtbl+"_2").on("mouseenter", function(){$(this).addClass( commonstyle.hover );}).on("mouseleave", function(){$(this).removeClass( commonstyle.hover );});
 				p.delicon = $.extend([true,"left", styles.icon_del ],rp_ge[$t.p.id].delicon);
 				p.cancelicon = $.extend([true,"left", styles.icon_cancel ],rp_ge[$t.p.id].cancelicon);
 				if(p.delicon[0]===true) {
@@ -15244,7 +15212,7 @@ $.jgrid.extend({
 					$("#eData","#"+dtbl+"_2").addClass(p.cancelicon[1] === "right" ? 'fm-button-icon-right' : 'fm-button-icon-left')
 					.append("<span class='" + commonstyle.icon_base + " " + p.cancelicon[2]+"'></span>");
 				}
-				$("#dData","#"+dtbl+"_2").click(function(){
+				$("#dData","#"+dtbl+"_2").on("click", function(){
 					var ret=[true,""], pk,
 					postdata = $("#DelData>td","#"+dtbl).text(); //the pair is name=val1,val2,...
 					onCS = {};
@@ -15384,7 +15352,7 @@ $.jgrid.extend({
 					}
 					return false;
 				});
-				$("#eData", "#"+dtbl+"_2").click(function(){
+				$("#eData", "#"+dtbl+"_2").on("click", function(){
 					$.jgrid.hideModal("#"+$.jgrid.jqID(IDs.themodal),{gb:"#gbox_"+$.jgrid.jqID(gID),jqm:rp_ge[$t.p.id].jqModal, onClose: rp_ge[$t.p.id].onClose});
 					return false;
 				});
@@ -15418,7 +15386,7 @@ $.jgrid.extend({
 				}
 			}
 			//if(rp_ge[$t.p.id].closeOnEscape===true) {
-				setTimeout(function(){$(".ui-jqdialog-titlebar-close","#"+$.jgrid.jqID(IDs.modalhead)).attr("tabindex","-1").focus();},0);
+				setTimeout(function(){$(".ui-jqdialog-titlebar-close","#"+$.jgrid.jqID(IDs.modalhead)).attr("tabindex","-1").trigger("focus");},0);
 			//}
 		});
 	},
@@ -15532,7 +15500,7 @@ $.jgrid.extend({
 					$("tr",navtbl).append(tbd);
 					$(tbd,navtbl)
 					.attr({"title":o.addtitle || "",id : pAdd.id || "add_"+elemids})
-					.click(function(){
+					.on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							$.jgrid.setSelNavIndex( $t, this);
 							if ($.jgrid.isFunction( o.addfunc )) {
@@ -15542,7 +15510,7 @@ $.jgrid.extend({
 							}
 						}
 						return false;
-					}).hover(onHoverIn, onHoverOut);
+					}).on("mouseenter", onHoverIn).on("mouseleave", onHoverOut);
 					tbd = null;
 				}
 				pEdit = pEdit || {};
@@ -15552,7 +15520,7 @@ $.jgrid.extend({
 					$("tr",navtbl).append(tbd);
 					$(tbd,navtbl)
 					.attr({"title":o.edittitle || "",id: pEdit.id || "edit_"+elemids})
-					.click(function(){
+					.on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							var sr = $t.p.selrow;
 							if (sr) {
@@ -15564,11 +15532,11 @@ $.jgrid.extend({
 								}
 							} else {
 								alert_info();
-								$("#jqg_alrt").focus();
+								$("#jqg_alrt").trigger("focus");
 							}
 						}
 						return false;
-					}).hover(onHoverIn, onHoverOut);
+					}).on("mouseenter", onHoverIn).on("mouseleave", onHoverOut);
 					tbd = null;
 				}
 				pView = pView || {};
@@ -15578,7 +15546,7 @@ $.jgrid.extend({
 					$("tr",navtbl).append(tbd);
 					$(tbd,navtbl)
 					.attr({"title":o.viewtitle || "",id: pView.id || "view_"+elemids})
-					.click(function(){
+					.on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							var sr = $t.p.selrow;
 							if (sr) {
@@ -15590,11 +15558,11 @@ $.jgrid.extend({
 								}
 							} else {
 								alert_info();
-								$("#jqg_alrt").focus();
+								$("#jqg_alrt").trigger("focus");
 							}
 						}
 						return false;
-					}).hover(onHoverIn, onHoverOut);
+					}).on("mouseenter", onHoverIn).on("mouseleave", onHoverOut);
 					tbd = null;
 				}
 				pDel = pDel || {};
@@ -15604,7 +15572,7 @@ $.jgrid.extend({
 					$("tr",navtbl).append(tbd);
 					$(tbd,navtbl)
 					.attr({"title":o.deltitle || "",id: pDel.id || "del_"+elemids})
-					.click(function(){
+					.on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							var dr;
 							if($t.p.multiselect) {
@@ -15625,7 +15593,7 @@ $.jgrid.extend({
 							}
 						}
 						return false;
-					}).hover(onHoverIn, onHoverOut);
+					}).on("mouseenter", onHoverIn).on("mouseleave", onHoverOut);
 					tbd = null;
 				}
 				if(o.add || o.edit || o.del || o.view) {$("tr",navtbl).append(sep);}
@@ -15636,7 +15604,7 @@ $.jgrid.extend({
 					$("tr",navtbl).append(tbd);
 					$(tbd,navtbl)
 					.attr({"title":o.searchtitle  || "",id:pSearch.id || "search_"+elemids})
-					.click(function(){
+					.on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							$.jgrid.setSelNavIndex( $t, this);
 							if($.jgrid.isFunction( o.searchfunc )) {
@@ -15646,9 +15614,9 @@ $.jgrid.extend({
 							}
 						}
 						return false;
-					}).hover(onHoverIn, onHoverOut);
+					}).on("mouseenter", onHoverIn).on("mouseleave", onHoverOut);
 					if (pSearch.showOnLoad && pSearch.showOnLoad === true) {
-						$(tbd,navtbl).click();
+						$(tbd,navtbl).trigger("click");
 					}
 					tbd = null;
 				}
@@ -15658,7 +15626,7 @@ $.jgrid.extend({
 					$("tr",navtbl).append(tbd);
 					$(tbd,navtbl)
 					.attr({"title":o.refreshtitle  || "",id: "refresh_"+elemids})
-					.click(function(){
+					.on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							if($.jgrid.isFunction(o.beforeRefresh)) {o.beforeRefresh.call($t);}
 							$t.p.search = false;
@@ -15686,7 +15654,7 @@ $.jgrid.extend({
 							$.jgrid.setSelNavIndex( $t, this);
 						}
 						return false;
-					}).hover(onHoverIn, onHoverOut);
+					}).on("mouseenter", onHoverIn).on("mouseleave", onHoverOut);
 					tbd = null;
 				}
 				tdw = $(".ui-jqgrid").css("font-size") || "11px";
@@ -15774,21 +15742,18 @@ $.jgrid.extend({
 				}
 				$(tbd,findnav)
 				.attr("title",p.title  || "")
-				.click(function(e){
+				.on("click", function(e){
 					if (!$(this).hasClass(disabled)) {
 						$.jgrid.setSelNavIndex( $t, this);
 						if ($.jgrid.isFunction(p.onClickButton) ) {p.onClickButton.call($t,e);}
 					}
 					return false;
 				})
-				.hover(
-					function () {
+				.on("mouseenter", function () {
 						if (!$(this).hasClass(disabled)) {
 							$(this).addClass(hover);
 						}
-					},
-					function () {$(this).removeClass(hover);}
-				);
+					}).on("mouseleave", function () {$(this).removeClass(hover);});
 			} else {
 				findnav = $(".dropdownmenu",elem)[0];
 				if (findnav) {
@@ -15810,14 +15775,11 @@ $.jgrid.extend({
 							}
 							return false;
 						}).find("a")
-						.hover(
-							function () {
+						.on("mouseenter", function () {
 								if (!$(this).hasClass(disabled)) {
 									$(this).addClass(hover);
 								}
-							},
-							function () {$(this).removeClass(hover);}
-						);
+							}).on("mouseleave", function () {$(this).removeClass(hover);});
 					}
 				}
 			}
@@ -15886,7 +15848,7 @@ $.jgrid.extend({
 				if( p.add ) {
 					pAdd = pAdd || {};
 					eid = pAdd.id || "add_"+elemids;
-					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.addtext.trim() || p.addtitle)+'</a></li>').click(function(){
+					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.addtext.trim() || p.addtitle)+'</a></li>').on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							if ($.jgrid.isFunction( p.addfunc )) {
 								p.addfunc.call($t);
@@ -15902,7 +15864,7 @@ $.jgrid.extend({
 				if( p.edit ) {
 					pEdit = pEdit || {};
 					eid = pEdit.id || "edit_"+elemids;
-					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.edittext.trim() || p.edittitle)+'</a></li>').click(function(){
+					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.edittext.trim() || p.edittitle)+'</a></li>').on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							var sr = $t.p.selrow;
 							if (sr) {
@@ -15913,7 +15875,7 @@ $.jgrid.extend({
 								}
 							} else {
 								p.ainfo();
-								$("#jqg_alrt").focus();
+								$("#jqg_alrt").trigger("focus");
 							}
 							$(str).hide();
 						}
@@ -15924,7 +15886,7 @@ $.jgrid.extend({
 				if( p.view ) {
 					pView = pView || {};
 					eid = pView.id || "view_"+elemids;
-					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.viewtext.trim() || p.viewtitle)+'</a></li>').click(function(){
+					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.viewtext.trim() || p.viewtitle)+'</a></li>').on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							var sr = $t.p.selrow;
 							if (sr) {
@@ -15935,7 +15897,7 @@ $.jgrid.extend({
 								}
 							} else {
 								p.ainfo();
-								$("#jqg_alrt").focus();
+								$("#jqg_alrt").trigger("focus");
 							}
 							$(str).hide();
 						}
@@ -15946,7 +15908,7 @@ $.jgrid.extend({
 				if( p.del ) {
 					pDel = pDel || {};
 					eid = pDel.id || "del_"+elemids;
-					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.deltext.trim() || p.deltitle)+'</a></li>').click(function(){
+					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.deltext.trim() || p.deltitle)+'</a></li>').on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							var dr;
 							if($t.p.multiselect) {
@@ -15976,7 +15938,7 @@ $.jgrid.extend({
 				if( p.search ) {
 					pSearch = pSearch || {};
 					eid = pSearch.id || "search_"+elemids;
-					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.searchtext.trim() || p.searchtitle)+'</a></li>').click(function(){
+					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.searchtext.trim() || p.searchtitle)+'</a></li>').on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							if($.jgrid.isFunction( p.searchfunc )) {
 								p.searchfunc.call($t, pSearch);
@@ -15989,12 +15951,12 @@ $.jgrid.extend({
 					});
 					$(str).append(itm);
 					if (pSearch.showOnLoad && pSearch.showOnLoad === true) {
-						$( itm ).click();
+						$( itm ).trigger("click");
 					}
 				}
 				if( p.refresh ) {
 					eid = pSearch.id || "search_"+elemids;
-					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.refreshtext || p.refreshtitle)+'</a></li>').click(function(){
+					itm = $('<li class="ui-menu-item" role="presentation"><a class="'+ commonstyle.cornerall+' g-menu-item" tabindex="0" role="menuitem" id="'+eid+'">'+(p.refreshtext || p.refreshtitle)+'</a></li>').on("click", function(){
 						if (!$(this).hasClass( commonstyle.disabled )) {
 							if($.jgrid.isFunction(p.beforeRefresh)) {p.beforeRefresh.call($t);}
 							$t.p.search = false;
@@ -16028,10 +15990,7 @@ $.jgrid.extend({
 				$(str).hide();
 				$('body').append(str);
 				$("#"+mid).addClass("ui-menu " + classes.menu_widget);
-				$("#"+mid+" > li > a").hover(
-					function(){ $(this).addClass(commonstyle.hover); },
-					function(){ $(this).removeClass(commonstyle.hover); }
-				);
+				$("#"+mid+" > li > a").on("mouseenter", function(){ $(this).addClass(commonstyle.hover); }).on("mouseleave", function(){ $(this).removeClass(commonstyle.hover); });
 			};
 			_buildMenu();
 			$(".dropdownmenu", elem+"_"+p.position).on("click", function( e ){
@@ -16742,7 +16701,7 @@ $.jgrid.extend({
 			
 			if( $focusElem ) {
 				try {
-					$($focusElem).focus();
+					$($focusElem).trigger("focus");
 				} catch(fe) {}
 			}
 			if(frozen) {
@@ -16945,7 +16904,7 @@ $.jgrid.extend({
 			});
 			if( $focusElem ) {
 				try {
-					$($focusElem).focus();
+					$($focusElem).trigger("focus");
 				} catch(fe) {}
 			}
 			var testws = $("tr.jqg-second-row-header th").eq( 0 );
@@ -17221,7 +17180,7 @@ $.extend($.jgrid,{
 				$.each(grid[0].rows, function(i, srow){
 					if( $(srow).hasClass('ui-sg-expanded') ) {
 						// reopen the subgrid
-						$(grid[0].rows[i-1]).find('td.sgexpanded').click().click();
+						$(grid[0].rows[i-1]).find('td.sgexpanded').trigger("click").trigger("click");
 					}
 				});
 			}
@@ -17900,7 +17859,7 @@ $.jgrid.extend({
 							styleUI : $t.p.styleUI,
 							onClose: function(){
 								if(index >= 0 ) {
-									$("#"+rowid+"_" +$t.p.colModel[index].name).focus();
+									$("#"+rowid+"_" +$t.p.colModel[index].name).trigger("focus");
 								}
 							}
 						});
@@ -18185,7 +18144,7 @@ $.jgrid.extend({
 			p.rowID = $t.p.idPrefix + p.rowID;
 			$("#"+$.jgrid.jqID(p.rowID), "#"+$.jgrid.jqID($t.p.id)).addClass("jqgrid-new-row");
 			if(p.useFormatter) {
-				$("#"+$.jgrid.jqID(p.rowID)+" .ui-inline-edit", "#"+$.jgrid.jqID($t.p.id)).click();
+				$("#"+$.jgrid.jqID(p.rowID)+" .ui-inline-edit", "#"+$.jgrid.jqID($t.p.id)).trigger("click");
 			} else {
 				var opers = $t.p.prmNames,
 				oper = opers.oper;
@@ -18303,7 +18262,7 @@ $.jgrid.extend({
 								$("#"+gID+"_iledit").addClass( disabled );
 							}
 						} else {
-							$.jgrid.viewModal("#alertmod_"+gID, {gbox:"#gbox_"+gID,jqm:true});$("#jqg_alrt").focus();
+							$.jgrid.viewModal("#alertmod_"+gID, {gbox:"#gbox_"+gID,jqm:true});$("#jqg_alrt").trigger("focus");
 						}
 					}
 				});
@@ -18333,7 +18292,7 @@ $.jgrid.extend({
 								$($t).jqGrid('showAddEditButtons');
 							}
 						} else {
-							$.jgrid.viewModal("#alertmod_"+gID, {gbox:"#gbox_"+gID,jqm:true});$("#jqg_alrt").focus();
+							$.jgrid.viewModal("#alertmod_"+gID, {gbox:"#gbox_"+gID,jqm:true});$("#jqg_alrt").trigger("focus");
 						}
 					}
 				});
@@ -18355,7 +18314,7 @@ $.jgrid.extend({
 							$($t).jqGrid('restoreRow', sr, cancelPrm);
 							$($t).jqGrid('showAddEditButtons');
 						} else {
-							$.jgrid.viewModal("#alertmod",{gbox:"#gbox_"+gID,jqm:true});$("#jqg_alrt").focus();
+							$.jgrid.viewModal("#alertmod",{gbox:"#gbox_"+gID,jqm:true});$("#jqg_alrt").trigger("focus");
 						}
 					}
 				});
@@ -19933,7 +19892,7 @@ addSubGrid : function( pos, sind ) {
 			if(ts.p.multiselect) { offset++;}
 			if(ts.p.rownumbers) { offset++;}
 			$(ts.rows).filter('.jqgrow').each(function(index,row){
-				$(row.cells[offset]).click();
+				$(row.cells[offset]).trigger("click");
 			});
 		}
 		ts.subGridXml = function(xml,sid) {subGridXml(xml,sid);};
@@ -20987,7 +20946,7 @@ $.jgrid.extend({
 			if(parentdata && !parentdata[expanded] && expandData) {
 				$($t.rows[prow])
 					.find("div.treeclick")
-					.click();
+					.trigger("click");
 			}
 		}
 		//});
@@ -21047,7 +21006,7 @@ i=function(e,h,k,aR){
 			if($("input.hasDatepicker",E[0])[0]) {
 			try {$("input.hasDatepicker",E[0]).datepicker('hide');}catch (dpe){}
 			}
-			$(document).mousemove($.jqDnR.drag).mouseup($.jqDnR.stop);
+			$(document).on("mousemove", $.jqDnR.drag).on("mouseup", $.jqDnR.stop);
 			return false;
 		});
 	});
@@ -21132,7 +21091,7 @@ f=function(h){try{$(':input:visible',h.w)[parseInt(h.c.focusField,10)].focus();	
 L=function(t){$(document)[t]("keypress",m)[t]("keydown",m)[t]("mousedown",m);},
 m=function(e){var h=H[A[A.length-1]],r=(!$(e.target).parents('.jqmID'+h.s)[0]);if(r){$('.jqmID'+h.s).each(function(){var $self=$(this),offset=$self.offset();if(offset.top<=e.pageY && e.pageY<=offset.top+$self.height() && offset.left<=e.pageX && e.pageX<=offset.left+$self.width() ){r=false;return false;}});/*f(h);*/}return !r;},
 hs=function(w,t,c){return w.each(function(){var s=this._jqm;$(t).each(function() {
- if(!this[c]){this[c]=[];$(this).click(function(){for(var i in {jqmShow:1,jqmHide:1}){for(var s in this[i]){if(H[this[i][s]]){H[this[i][s]].w[i](this);}}}return F;});}
+ if(!this[c]){this[c]=[];$(this).on("click", function(){for(var i in {jqmShow:1,jqmHide:1}){for(var s in this[i]){if(H[this[i][s]]){H[this[i][s]].w[i](this);}}}return F;});}
  this[c].push(s);});});};
 
 //module begin
@@ -21631,9 +21590,9 @@ $.fn.html5sortable = function(options) {
 		items = $(this).children(options.items);
 		var placeholder = $('<' + (/^ul|ol$/i.test(this.tagName) ? 'li' : /^tbody$/i.test(this.tagName) ? 'tr' : 'div') +
             ' class="sortable-placeholder ' + options.placeholderClass + '">').html('&nbsp;');
-        items.find(options.handle).mousedown(function() {
+        items.find(options.handle).on("mousedown", function() {
 			isHandle = true;
-		}).mouseup(function() {
+		}).on("mouseup", function() {
 			isHandle = false;
 		});
 		$(this).data('items', options.items);
@@ -24587,8 +24546,8 @@ $.jgrid.extend({
 					if($t.rows[$t.p.iRow]) {
 					$($t.rows[$t.p.iRow].cells[$t.p.iCol])
 						.attr('tabindex', 0)
-						.focus( function() { $(this).addClass(highlight);})
-						.blur( function () { $(this).removeClass(highlight);});
+						.on("focus", function() { $(this).addClass(highlight);})
+						.on("blur", function () { $(this).removeClass(highlight);});
 					}
 				}
 			});
@@ -24709,8 +24668,8 @@ $.jgrid.extend({
 				$t.p.iRow = row[0].rowIndex;
 				$(el).attr("tabindex", 0)
 					.addClass(highlight)
-					.focus()
-					.blur(function(){$(this).removeClass(highlight);});
+					.trigger("focus")
+					.on("blur", function(){$(this).removeClass(highlight);});
 			});
 			$t.p.ariaBody = true;
 		});
@@ -24836,8 +24795,8 @@ $.jgrid.extend({
 					if($t.rows[$t.p.iRow]) {
 					$($t.rows[$t.p.iRow].cells[$t.p.iCol])
 						.attr('tabindex', 0)
-						.focus( function() { $(this).addClass(highlight);})
-						.blur( function () { $(this).removeClass(highlight);});
+						.on("focus", function() { $(this).addClass(highlight);})
+						.on("blur", function () { $(this).removeClass(highlight);});
 					}
 				}
 			});
@@ -25027,8 +24986,8 @@ $.jgrid.extend({
 				$t.p.iRow = row[0].rowIndex;
 				$(el).attr("tabindex", 0)
 					.addClass(highlight)
-					.focus()
-					.blur(function(){$(this).removeClass(highlight);});
+					.trigger("focus")
+					.on("blur", function(){$(this).removeClass(highlight);});
 			}).on('jqGridDblClickRow.ariaGridDblClick', function(el1,id, iRow, iCol, e){
 				$($t).jqGrid('editCell', iRow, iCol, true, e, false);
 				$t.p.F2key = true;
@@ -25067,14 +25026,14 @@ $.jgrid.extend({
 				if( fe ) {
 					$(fe).attr('tabindex', 0)
 					.addClass(highlight)
-					.focus()
-					.blur( function () { $(this).removeClass(highlight); });
+					.trigger("focus")
+					.on("blur", function () { $(this).removeClass(highlight); });
 				}  else {
 					$($t.rows[focusRow].cells[focusCol])
 						.attr('tabindex', 0)
 						.addClass(highlight)
-						.focus()
-						.blur(function () { $(this).removeClass(highlight); });
+						.trigger("focus")
+						.on("blur", function () { $(this).removeClass(highlight); });
 			}
 			$t.p.iRow = focusRow;
 			$t.p.iCol = focusCol;
@@ -25135,7 +25094,7 @@ $.jgrid.extend({
 								}
 							}
 							if(currindex >= 0) {
-								$($t.grid.headers[currindex].el).focus();
+								$($t.grid.headers[currindex].el).trigger("focus");
 								$($t.grid.headers[$t.p.selHeadInd].el).attr("tabindex", "-1");
 								$t.p.selHeadInd = currindex;
 								e.preventDefault();
@@ -25152,7 +25111,7 @@ $.jgrid.extend({
 								}
 							}
 							if( currindex < len) {
-								$($t.grid.headers[currindex].el).focus();
+								$($t.grid.headers[currindex].el).trigger("focus");
 								$($t.grid.headers[$t.p.selHeadInd].el).attr("tabindex", "-1");
 								$t.p.selHeadInd = currindex;
 								e.preventDefault();
@@ -25167,9 +25126,9 @@ $.jgrid.extend({
 						return;
 				}
 			});
-			$('tr.ui-jqgrid-labels>th:not(:hidden)', htable).attr("tabindex", -1).focus(function(){
+			$('tr.ui-jqgrid-labels>th:not(:hidden)', htable).attr("tabindex", -1).on("focus", function(){
 				$(this).addClass(highlight).attr("tabindex", "0");
-			}).blur(function(){
+			}).on("blur", function(){
 				$(this).removeClass(highlight);
 			});
 			$t.p.selHeadInd = $.jgrid.getFirstVisibleCol( $t );
@@ -25184,7 +25143,7 @@ $.jgrid.extend({
 			}
 			if(index >= 0 && index < $t.p.colModel.length) {
 				$($t.grid.headers[$t.p.selHeadInd].el).attr("tabindex", "-1");
-				$($t.grid.headers[index].el).focus();
+				$($t.grid.headers[index].el).trigger("focus");
 				$t.p.selHeadInd = index;
 			}
 		});
@@ -25205,9 +25164,9 @@ $.jgrid.extend({
 				cels = $(".ui-pg-button",$t.p.pager),
 				len = cels.length;
 
-			cels.attr("tabindex","-1").focus(function(){
+			cels.attr("tabindex","-1").on("focus", function(){
 				$(this).addClass(highlight);
-			}).blur(function(){
+			}).on("blur", function(){
 				$(this).removeClass(highlight);
 			});
 
@@ -25233,7 +25192,7 @@ $.jgrid.extend({
 							}
 							if(indexa >= 0) {
 								$(cels[$t.p.navIndex]).attr("tabindex","-1");
-								$(cels[indexa]).attr("tabindex","0").focus();
+								$(cels[indexa]).attr("tabindex","0").trigger("focus");
 								$t.p.navIndex = indexa;
 							}
 
@@ -25251,7 +25210,7 @@ $.jgrid.extend({
 							}
 							if( indexa < len) {
 								$(cels[$t.p.navIndex]).attr("tabindex","-1");
-								$(cels[indexa]).attr("tabindex","0").focus();
+								$(cels[indexa]).attr("tabindex","0").trigger("focus");
 								$t.p.navIndex = indexa;
 							}
 							e.preventDefault();
@@ -25279,7 +25238,7 @@ $.jgrid.extend({
 			}
 			if(index >= 0 && index < len) {
 				$(cels[$t.p.navIndex]).attr("tabindex","-1");
-				$(cels[index]).attr("tabindex","0").focus();
+				$(cels[index]).attr("tabindex","0").trigger("focus");
 				$t.p.navIndex = index;
 			}
 		});

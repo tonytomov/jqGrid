@@ -86,8 +86,7 @@ $.extend($.jgrid,{
 		mh.id = aIDs.modalhead;
 		$(mh).append("<span class='ui-jqdialog-title "+classes.title+"'>"+p.caption+"</span>");
 		var ahr= $("<a class='ui-jqdialog-titlebar-close "+common.cornerall+"' aria-label='Close' role='button'></a>")
-		.hover(function(){ahr.addClass(common.hover);},
-			function(){ahr.removeClass(common.hover);})
+		.on("mouseenter", function(){ahr.addClass(common.hover);}).on("mouseleave", function(){ahr.removeClass(common.hover);})
 		.append("<span class='" + common.icon_base+" " + classes.icon_close + "'></span>");
 		$(mh).append(ahr);
 		if(rtlsup) {
@@ -131,7 +130,7 @@ $.extend($.jgrid,{
 			coord.left = p.left+"px";
 			coord.top = p.top+"px";
 		}
-		$("a.ui-jqdialog-titlebar-close",mh).click(function(){
+		$("a.ui-jqdialog-titlebar-close",mh).on("click", function(){
 			var oncm = $("#"+$.jgrid.jqID(aIDs.themodal)).data("onClose") || p.onClose;
 			var gboxclose = $("#"+$.jgrid.jqID(aIDs.themodal)).data("gbox") || p.gbox;
 			self.hideModal("#"+$.jgrid.jqID(aIDs.themodal),{gb:gboxclose,jqm:p.jqModal,onClose:oncm, removemodal: p.removemodal || false, formprop : !p.recreateForm || false, form: p.form || ''});
@@ -178,7 +177,7 @@ $.extend($.jgrid,{
 			}
 		}
 		if(p.closeOnEscape === true){
-			$(mw).keydown( function( e ) {
+			$(mw).on("keydown", function( e ) {
 				if( e.which === 27 ) {
 					var cone = $("#"+$.jgrid.jqID(aIDs.themodal)).data("onClose") || p.onClose;
 					self.hideModal("#"+$.jgrid.jqID(aIDs.themodal),{gb:p.gbox,jqm:p.jqModal,onClose: cone, removemodal: p.removemodal || false, formprop : !p.recreateForm || false, form: p.form || ''});
@@ -365,10 +364,7 @@ $.extend($.jgrid,{
 				$(".ui-jqdialog-titlebar-close", "#info_head").trigger('click');
 			}, mopt.autoCloseTime)
 		}
-		$(".fm-button","#info_dialog").hover(
-			function(){$(this).addClass(common.hover);},
-			function(){$(this).removeClass(common.hover);}
-		);
+		$(".fm-button","#info_dialog").on("mouseenter", function(){$(this).addClass(common.hover);}).on("mouseleave", function(){$(this).removeClass(common.hover);});
 		if($.jgrid.isFunction(mopt.beforeOpen) ) { mopt.beforeOpen(); }
 		if(mopt.type && mopt.type !== "default") {
 			$("#info_dialog").addClass("jqgrid-toast-"+mopt.type)
@@ -387,7 +383,7 @@ $.extend($.jgrid,{
 			//easing: mopt.easing || "swing"
 		});
 		if($.jgrid.isFunction(mopt.afterOpen) ) { mopt.afterOpen(); }
-		try{ $("#info_dialog").focus();} catch (m){}
+		try{ $("#info_dialog").trigger("focus");} catch (m){}
 	},
 	toast : function( o ) {
 		var opt  = {

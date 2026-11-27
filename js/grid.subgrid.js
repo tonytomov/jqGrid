@@ -282,7 +282,7 @@ addSubGrid : function( pos, sind ) {
 			if(ts.p.multiselect) { offset++;}
 			if(ts.p.rownumbers) { offset++;}
 			$(ts.rows).filter('.jqgrow').each(function(index,row){
-				$(row.cells[offset]).click();
+				$(row.cells[offset]).trigger("click");
 			});
 		}
 		ts.subGridXml = function(xml,sid) {subGridXml(xml,sid);};

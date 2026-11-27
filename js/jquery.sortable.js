@@ -44,9 +44,9 @@ $.fn.html5sortable = function(options) {
 		items = $(this).children(options.items);
 		var placeholder = $('<' + (/^ul|ol$/i.test(this.tagName) ? 'li' : /^tbody$/i.test(this.tagName) ? 'tr' : 'div') +
             ' class="sortable-placeholder ' + options.placeholderClass + '">').html('&nbsp;');
-        items.find(options.handle).mousedown(function() {
+        items.find(options.handle).on("mousedown", function() {
 			isHandle = true;
-		}).mouseup(function() {
+		}).on("mouseup", function() {
 			isHandle = false;
 		});
 		$(this).data('items', options.items);

@@ -1009,7 +1009,7 @@ $.jgrid.extend({
 			if(parentdata && !parentdata[expanded] && expandData) {
 				$($t.rows[prow])
 					.find("div.treeclick")
-					.click();
+					.trigger("click");
 			}
 		}
 		//});
